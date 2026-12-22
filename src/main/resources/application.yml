@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: tcmb-mcp-server
+  main:
+    # stdio server: no web server, and nothing but JSON-RPC may reach stdout
+    web-application-type: none
+    banner-mode: off
+  ai:
+    mcp:
+      server:
+        name: tcmb-mcp-server
+        version: 0.1.0
+        stdio: true
+        instructions: >
+          Exchange rates from the Central Bank of the Republic of Türkiye (TCMB).
+          Rates are in Turkish lira per `unit` units of the foreign currency.
+          A bulletin dated D is published around 15:30 Istanbul time on D.
+          Weekends and public holidays have no bulletin; the previous business day is used.
+
+logging:
+  pattern:
+    console: ""   # keep stdout clean for the MCP protocol
+  file:
+    name: ${java.io.tmpdir}/tcmb-mcp-server.log
+
+tcmb:
+  base-url: https://www.tcmb.gov.tr/kurlar
+  connect-timeout: 5s
+  read-timeout: 10s
+  latest-cache-ttl: 10m
+  max-lookback-days: 10
+  max-history-days: 92
