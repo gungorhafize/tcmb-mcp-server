@@ -49,8 +49,10 @@ public class ExchangeRateTools {
             @McpToolParam(description = DATE_HELP, required = false) String date) {
         LocalDate requested = parseDate(date, "date");
         RateBulletin bulletin = service.bulletinFor(requested);
-        List<RateQuote> rates = bulletin.rates().keySet().stream()
-                .map(code -> service.quote(code, requested))
+        // Build every line from this one bulletin: a missing bulletin for today is not cached,
+        // so looking it up again per currency would ask TCMB each time.
+        List<RateQuote> rates = bulletin.rates().values().stream()
+                .map(rate -> RateQuote.of(bulletin, rate, requested))
                 .toList();
         return new BulletinView(bulletin.date(), bulletin.bulletinNo(), rates);
     }

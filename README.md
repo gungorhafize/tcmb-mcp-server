@@ -195,7 +195,7 @@ src/main/java/dev/tcmbmcp
 ./mvnw verify
 ```
 
-64 tests cover:
+65 tests cover:
 - parsing a real TCMB bulletin, including the XXE case
 - the HTTP clients, against local servers that imitate TCMB and EVDS (404, 500, timeout and retry,
   a refused key, an HTML answer, the exact EVDS URL and key header)

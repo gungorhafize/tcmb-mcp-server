@@ -90,9 +90,7 @@ public class ExchangeRateService {
     public RateQuote quote(String currency, LocalDate date) {
         RateBulletin bulletin = bulletinFor(date);
         CurrencyRate r = find(bulletin, normalize(currency));
-        return new RateQuote(r.code(), r.nameTr(), r.nameEn(), r.unit(),
-                r.forexBuying(), r.forexSelling(), r.banknoteBuying(), r.banknoteSelling(),
-                bulletin.date(), bulletin.bulletinNo(), date == null ? bulletin.date() : date);
+        return RateQuote.of(bulletin, r, date);
     }
 
     public Conversion convert(BigDecimal amount, String from, String to, LocalDate date, RateType type) {

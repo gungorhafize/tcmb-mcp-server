@@ -15,6 +15,7 @@ import org.junit.jupiter.api.Test;
 
 import dev.tcmbmcp.TcmbProperties;
 import dev.tcmbmcp.model.RateType;
+import dev.tcmbmcp.tool.ExchangeRateTools;
 
 class ExchangeRateServiceTest {
 
@@ -57,6 +58,16 @@ class ExchangeRateServiceTest {
         tcmb.bulletins.remove(FRI); // pretend Friday was a public holiday
 
         assertThat(service.quote("USD", FRI).bulletinDate()).isEqualTo(thursday);
+    }
+
+    @Test
+    void allRatesAskOnceForTodaysUnpublishedBulletin() {
+        var view = new ExchangeRateTools(service).getExchangeRates(TODAY.toString());
+
+        assertThat(view.bulletinDate()).isEqualTo(MON);
+        assertThat(view.rates()).extracting(RateQuote::currency).containsExactly("USD", "EUR", "JPY", "XDR");
+        assertThat(view.rates()).allSatisfy(q -> assertThat(q.requestedDate()).isEqualTo(TODAY));
+        assertThat(tcmb.requestedDates).containsExactly(TODAY, MON);
     }
 
     @Test
