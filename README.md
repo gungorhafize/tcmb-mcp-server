@@ -1,9 +1,10 @@
 # TCMB MCP Server
 
-[![CI](https://github.com/YOUR_GITHUB_USERNAME/tcmb-mcp-server/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR_GITHUB_USERNAME/tcmb-mcp-server/actions/workflows/ci.yml)
+[![CI](https://github.com/gungorhafize/tcmb-mcp-server/actions/workflows/ci.yml/badge.svg)](https://github.com/gungorhafize/tcmb-mcp-server/actions/workflows/ci.yml)
 ![Java](https://img.shields.io/badge/Java-17%2B-orange)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2-brightgreen)
 ![MCP](https://img.shields.io/badge/MCP-stdio-blue)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A [Model Context Protocol](https://modelcontextprotocol.io) server that gives AI assistants
 such as Claude the official exchange rates of the **Central Bank of the Republic of Türkiye (TCMB)**.
@@ -46,7 +47,7 @@ Every tool is marked read-only for the client.
 Requirements: Java 17 or newer. Maven isn't needed, because the wrapper downloads it.
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_USERNAME/tcmb-mcp-server.git
+git clone https://github.com/gungorhafize/tcmb-mcp-server.git
 cd tcmb-mcp-server
 ./mvnw package
 ```
@@ -146,3 +147,7 @@ iş gününün bülteni kullanılır.
 
 Not affiliated with TCMB. The data comes from TCMB's public rate files and is for information
 only. For legal and financial use, check TCMB's website.
+
+## License
+
+[MIT](LICENSE)
