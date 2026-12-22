@@ -16,6 +16,8 @@ spring:
           Rates are in Turkish lira per `unit` units of the foreign currency.
           A bulletin dated D is published around 15:30 Istanbul time on D.
           Weekends and public holidays have no bulletin; the previous business day is used.
+          Inflation (TÜFE) works without setup; months are yyyy-MM. get_evds_series reads any
+          series of TCMB's EVDS service and needs the EVDS_API_KEY environment variable.
 
 logging:
   pattern:
@@ -30,3 +32,17 @@ tcmb:
   latest-cache-ttl: 10m
   max-lookback-days: 10
   max-history-days: 92
+
+cpi-page:
+  url: https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Istatistikler/Enflasyon+Verileri/Tuketici+Fiyatlari
+  connect-timeout: 5s
+  read-timeout: 20s
+
+evds:
+  base-url: https://evds3.tcmb.gov.tr/igmevdsms-dis
+  api-key: ${EVDS_API_KEY:}
+  connect-timeout: 5s
+  read-timeout: 30s
+  cache-ttl: 6h
+  cpi-series: TP.TUKFIY2025.GENEL, TP.FG.J0
+  max-inflation-months: 120
